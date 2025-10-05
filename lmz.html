@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Choose Location — LMZ Tools</title>
+  <style>
+    :root{
+      --bg:#0f172a;
+      --card:#111827;
+      --accent:#00FF6E;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --maxw:520px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg,#071025 0%, #07142b 100%);
+      color:#e6eef8;
+      padding:24px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--maxw);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    header{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      background:linear-gradient(135deg,#05223a,#073042);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:var(--accent);
+      font-size:20px;
+      box-shadow: inset 0 -6px 18px rgba(0,0,0,0.3);
+    }
+    h1{
+      margin:0;
+      font-size:18px;
+      letter-spacing:0.2px;
+    }
+    p.lead{
+      margin:10px 0 18px 0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:14px 12px;
+      border-radius:12px;
+      border: none;
+      cursor:pointer;
+      font-weight:600;
+      background:var(--glass);
+      color:inherit;
+      transition:transform .08s ease, box-shadow .12s ease;
+      box-shadow: 0 4px 18px rgba(2,6,23,0.5);
+      user-select:none;
+    }
+    .btn:active{ transform:translateY(1px) }
+    .btn:hover{ transform:translateY(-3px) }
+
+    .btn--myanmar{
+      border:1px solid rgba(255,255,255,0.04);
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+    }
+    .btn--ph{
+      border:1px solid rgba(0,255,110,0.08);
+      background: linear-gradient(180deg, rgba(0,255,110,0.02), rgba(0,255,110,0.01));
+    }
+
+    .small{
+      font-size:13px;
+      color:var(--muted);
+      margin-top:12px;
+      text-align:center;
+    }
+
+    /* modal */
+    .overlay{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background:rgba(3,6,12,0.5);
+      z-index:50;
+      padding:20px;
+    }
+    .overlay.show{ display:flex; }
+
+    .modal{
+      width:100%;
+      max-width:440px;
+      background:var(--card);
+      border-radius:12px;
+      padding:18px;
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow:0 10px 40px rgba(2,6,23,0.7);
+    }
+    .modal h2{ margin:0 0 8px 0; font-size:16px; }
+    .modal p{ margin:0 0 14px 0; color:var(--muted); font-size:14px; line-height:1.45; }
+    .modal .actions{
+      display:flex;
+      gap:10px;
+      justify-content:flex-end;
+      margin-top:10px;
+    }
+    .link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      color:inherit;
+    }
+    .link.primary{
+      background:linear-gradient(180deg, rgba(0,255,110,0.06), rgba(0,255,110,0.02));
+      border:1px solid rgba(0,255,110,0.12);
+    }
+
+    .closeBtn{
+      background:transparent;
+      border:none;
+      color:var(--muted);
+      padding:8px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    @media (max-width:480px){
+      .grid{ grid-template-columns:1fr; }
+      header{ gap:10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="region" aria-labelledby="title">
+    <header>
+      <div class="logo">LMZ</div>
+      <div>
+        <h1 id="title">Choose Your Country 🇲🇲 / 🇵🇭</h1>
+        <p class="lead">Select your country to get the correct Telegram link for purchasing LMZ Tools.</p>
+      </div>
+    </header>
+
+    <div class="grid" style="margin-top:12px;">
+      <button class="btn btn--myanmar" id="btn-myanmar" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <rect width="24" height="24" rx="4" fill="#f43f5e"/>
+          <path d="M6 6L18 18" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        Myanmar
+      </button>
+
+      <button class="btn btn--ph" id="btn-ph" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" fill="#06b6d4"/>
+          <path d="M8 8h8v8H8z" fill="#fff" opacity="0.08"/>
+        </svg>
+        Philippines
+      </button>
+    </div>
+
+    <p class="small">Select the country where you want to purchase LMZ Tools. After selection, you will get the correct Telegram link.</p>
+  </div>
+
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" id="modal" role="document">
+      <h2 id="modal-title">Title</h2>
+      <p id="modal-text">Text</p>
+      <div class="actions" id="modal-actions">
+        <button class="closeBtn" id="modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LINKS = {
+      myanmar: "https://t.me/Lmztoolmyanmar",
+      philippines: "https://t.me/Lmodz01"
+    };
+
+    const overlay = document.getElementById('overlay');
+    const modalTitle = document.getElementById('modal-title');
+    const modalText = document.getElementById('modal-text');
+    const modalActions = document.getElementById('modal-actions');
+
+    function openModal({title, text, link, label="Open Telegram"}){
+      modalTitle.textContent = title;
+      modalText.textContent = text;
+
+      // clear old actions
+      while (modalActions.firstChild) modalActions.removeChild(modalActions.firstChild);
+
+      const a = document.createElement('a');
+      a.className = 'link primary';
+      a.href = link;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = label;
+      modalActions.appendChild(a);
+
+      const c = document.createElement('button');
+      c.className = 'closeBtn';
+      c.type = 'button';
+      c.textContent = 'Close';
+      c.addEventListener('click', closeModal);
+      modalActions.appendChild(c);
+
+      overlay.classList.add('show');
+      overlay.setAttribute('aria-hidden','false');
+    }
+
+    function closeModal(){
+      overlay.classList.remove('show');
+      overlay.setAttribute('aria-hidden','true');
+    }
+
+    document.getElementById('btn-myanmar').addEventListener('click', function(){
+      openModal({
+        title: 'Purchasing from Myanmar 🇲🇲',
+        text: 'You chose Myanmar. Tap "Open Telegram" to go to the official Myanmar channel for LMZ Tools purchase and instructions.',
+        link: LINKS.myanmar,
+        label: 'Open Myanmar Channel'
+      });
+    });
+
+    document.getElementById('btn-ph').addEventListener('click', function(){
+      openModal({
+        title: 'Purchasing from Philippines 🇵🇭',
+        text: 'You chose Philippines. Tap "Open Telegram" to go to the official Philippines channel for LMZ Tools purchase and instructions.',
+        link: LINKS.philippines,
+        label: 'Open Philippines Channel'
+      });
+    });
+
+    overlay.addEventListener('click', function(e){
+      if(e.target === overlay) closeModal();
+    });
+
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && overlay.classList.contains('show')) closeModal();
+    });
+  </script>
+</body>
+</html>
